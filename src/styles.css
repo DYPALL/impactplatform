@@ -309,6 +309,9 @@
 .plan-score-selector { color: var(--foreground); background: var(--plan-score-soft, var(--muted)); border: 1px solid var(--plan-score-color, var(--border)); }
 .plan-score-selector:hover { background: var(--plan-score-soft, var(--muted)); color: var(--foreground); }
 .plan-score-selector[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--plan-score-color, var(--primary)); }
+.plan-step-selector { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.plan-step-selector:hover { background: var(--muted); color: var(--foreground); }
+.plan-step-selector[aria-pressed="true"] { border-color: var(--primary); background: var(--plan-soft); }
 .indicator-result.score-level-0 { background-color: var(--score-not-at-all-soft); }
 .indicator-result.score-level-1 { background-color: var(--score-partially-soft); }
 .indicator-result.score-level-2 { background-color: var(--score-mostly-soft); }

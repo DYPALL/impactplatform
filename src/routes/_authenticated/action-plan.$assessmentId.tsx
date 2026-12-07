@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { AddCustomActionStep } from "@/components/AddCustomActionStep";
 import { useScreenScrollReset } from "@/hooks/use-screen-scroll-reset";
 import { ActionPlanPrintSheet } from "@/components/ActionPlanPrintSheet";
 import { downloadActionPlanPdf } from "@/lib/action-plan-pdf";
@@ -233,6 +235,8 @@ function ActionPlanPage() {
                 soft={theme.soft}
                 border={theme.border}
                 steps={steps}
+                availableIndicators={area.indicators}
+                onAdd={(step) => setSteps(prev => [...prev, step])}
                 grouped={groupedActive}
                 scoreClasses={scoreClasses}
                 update={update}
@@ -438,6 +442,8 @@ function Field({
 }
 
 function ActionSteps({
+  availableIndicators,
+  onAdd,
   scoreClasses,
   accent,
   soft,
@@ -452,6 +458,8 @@ function ActionSteps({
   saving,
   onSaveLater,
 }: {
+  availableIndicators: { code: string; title: string }[];
+  onAdd: (step: ActionPlanStep) => void;
   scoreClasses: Record<string, string>;
   accent: string;
   soft: string;
@@ -473,6 +481,8 @@ function ActionSteps({
   const indicatorSteps = activeIndicator?.[1] ?? [];
   const current = indicatorSteps.find((s) => s.id === stepId) ?? indicatorSteps[0];
 
+  const addCustom = <AddCustomActionStep indicators={availableIndicators} initialCode={activeIndicator ? indicatorCode(activeIndicator[0]) : ""} onAdd={step => { onAdd(step); setIndicator(step.indicator); setStepId(step.id); }} />;
+
   const inputCls =
     "w-full rounded-lg border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/25 focus:border-primary transition-colors";
 
@@ -483,6 +493,7 @@ function ActionSteps({
         <p className="mx-auto mt-2 max-w-[420px] text-[13px] text-muted-foreground">
           Select up to 3 recommended action steps per indicator on your results page and they will be imported here.
         </p>
+        <div className="mt-5">{addCustom}</div>
         <Link
           to="/results/$id"
           params={{ id: assessmentId }}
@@ -514,7 +525,7 @@ function ActionSteps({
                 setStepId("");
               }}
               aria-pressed={on}
-              className={`plan-score-selector inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold transition ${scoreClasses[indicatorCode(key)] ?? ""}`}
+              className={`plan-score-selector inline-flex h-auto max-w-full items-center gap-2 whitespace-normal rounded-full px-4 py-2 text-left text-[12px] font-bold transition ${scoreClasses[indicatorCode(key)] ?? ""}`}
             >
               Indicator {key}
             </Button>
@@ -533,13 +544,11 @@ function ActionSteps({
               type="button"
               onClick={() => setStepId(s.id)}
               aria-pressed={on}
-              className={`plan-score-selector inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold transition ${scoreClasses[indicatorCode(s.indicator)] ?? ""} ${s.included ? "" : "opacity-50"}`}
+              variant="outline"
+              className={`plan-step-selector inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold transition ${s.included ? "" : "opacity-50"}`}
             >
-              <span
-                className="grid h-4 w-4 place-items-center rounded-full border"
-                style={{ borderColor: on ? "var(--primary-foreground)" : "var(--primary)", backgroundColor: s.included ? (on ? "var(--primary-foreground)" : "var(--primary)") : "transparent" }}
-              >
-                {s.included && <Check size={10} color={on ? "var(--primary)" : "var(--primary-foreground)"} />}
+              <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${s.included ? "bg-primary text-primary-foreground" : "border border-border"}`}>
+                {s.included && <Check className="h-3 w-3" strokeWidth={2.5} />}
               </span>
               Action step {i + 1}
             </Button>
@@ -547,10 +556,12 @@ function ActionSteps({
         })}
       </div>
 
+      <div className="mt-4">{addCustom}</div>
+
       {current && (
         <>
         <div className="mt-6 space-y-4">
-          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-4 ${scoreClasses[indicatorCode(current.indicator)] ?? "bg-muted"}`}>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 p-4">
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: "var(--primary)" }}>
                 Indicator {current.indicator}
@@ -558,13 +569,7 @@ function ActionSteps({
               <p className="mt-1 text-[13px] font-bold text-foreground">{current.action}</p>
             </div>
             <label className="flex shrink-0 cursor-pointer items-center gap-2 text-[12px] font-semibold text-foreground">
-              <input
-                type="checkbox"
-                checked={current.included}
-                onChange={(e) => update(current.id, { included: e.target.checked })}
-                style={{ accentColor: "var(--primary)" }}
-                className="h-[15px] w-[15px]"
-              />
+              <Checkbox checked={current.included} onCheckedChange={checked => update(current.id, { included: checked === true })} aria-label="Include in my plan" className="[&_svg]:h-3 [&_svg]:w-3" />
               Include in my plan
             </label>
           </div>

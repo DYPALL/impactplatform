@@ -35,3 +35,5 @@
 - Email confirmation has one screen shared by sign-up and sign-in: an unconfirmed-email log-in failure routes to it instead of showing a raw backend message, and its resend control reads the backend's one-minute cooldown as a wait rather than a failure; those recognition rules live in src/lib/auth-errors.ts.
 - Social-account sign-in lands on a success screen with a Continue action before the app; the council-details completion step waits until the visitor leaves the sign-in page, and that page's header reflects the session.
 - Use the shared screen-scroll reset hook for questionnaire steps, Action Plan stages and auth screen changes; let TanStack Router handle page navigation and browser Back restoration so local screen changes cannot inherit the previous screen's scroll.
+
+- Custom action steps reuse the persisted ActionPlanStep shape and shared export model, so user-written steps autosave and export alongside recommendations.
