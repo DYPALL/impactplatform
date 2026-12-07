@@ -21,21 +21,22 @@ export type Database = {
           created_at: string
           goal: string
           id: string
-          indicators: Json
+          indicators: NonNullable<Json>
           model: string
-          steps: Json
+          steps: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           area?: Database["public"]["Enums"]["resource_area"]
           assessment_id: string
           created_at?: string
           goal?: string
           id?: string
-          indicators?: Json
+          indicators?: NonNullable<Json>
           model?: string
-          steps?: Json
+          steps?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -45,9 +46,9 @@ export type Database = {
           created_at?: string
           goal?: string
           id?: string
-          indicators?: Json
+          indicators?: NonNullable<Json>
           model?: string
-          steps?: Json
+          steps?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -63,39 +64,40 @@ export type Database = {
       }
       assessments: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           area: Database["public"]["Enums"]["resource_area"]
           completed_at: string | null
           created_at: string
           current_step: number
           id: string
-          percentages: Json
+          percentages: NonNullable<Json>
           status: string
           title: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           area: Database["public"]["Enums"]["resource_area"]
           completed_at?: string | null
           created_at?: string
           current_step?: number
           id?: string
-          percentages?: Json
+          percentages?: NonNullable<Json>
           status?: string
           title?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           area?: Database["public"]["Enums"]["resource_area"]
           completed_at?: string | null
           created_at?: string
           current_step?: number
           id?: string
-          percentages?: Json
+          percentages?: NonNullable<Json>
           status?: string
           title?: string | null
           updated_at?: string
@@ -114,6 +116,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           area?: Database["public"]["Enums"]["resource_area"]
           author_name: string
@@ -150,6 +153,7 @@ export type Database = {
           surname: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           city?: string | null
@@ -194,6 +198,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           area?: Database["public"]["Enums"]["resource_area"]
           author?: string | null
@@ -233,6 +238,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
