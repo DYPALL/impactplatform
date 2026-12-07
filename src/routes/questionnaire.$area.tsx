@@ -123,6 +123,12 @@ function QuestionnairePage() {
     };
   }, [area, routeId, TOTAL_STEPS, authLoading, user]);
 
+  // Results must always open from the very top of the page: the last question
+  // leaves the viewport scrolled down, and the results screen is taller.
+  useEffect(() => {
+    if (step === TOTAL_STEPS) window.scrollTo({ top: 0, behavior: "auto" });
+  }, [step, TOTAL_STEPS]);
+
   // A value of -1 marks an indicator the user skipped ("not applicable").
   const computePercentages = (m: MatrixState, s: ScaleState) =>
     indicators.map((ind, i) => {
