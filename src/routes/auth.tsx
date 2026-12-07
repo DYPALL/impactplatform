@@ -416,7 +416,7 @@ function AuthPage() {
                     <Field name="country" label="Country *" />
                     <Field name="city" label="City *" />
                   </div>
-                  <Field name="council_role" label="Role" placeholder="Member, coordinator…" required={false} />
+                  <Field name="council_role" label="Role" required={false} />
                 </>
               )}
 
@@ -425,7 +425,6 @@ function AuthPage() {
                 type="email"
                 label="Email address"
                 autoComplete="email"
-                placeholder="antonio.boto@dypall.com"
               />
 
               <div>
@@ -439,7 +438,6 @@ function AuthPage() {
                     required
                     minLength={8}
                     autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                    placeholder="••••••••••••"
                     className="w-full rounded-lg border border-black/15 bg-white px-3.5 py-2.5 pr-10 text-[14px] text-[color:var(--impact-ink)] outline-none placeholder:text-[color:var(--impact-ink)]/30 focus:border-[color:var(--impact-purple)] focus:ring-2 focus:ring-[color:var(--impact-purple)]/20"
                   />
                   <button
