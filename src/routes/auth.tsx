@@ -2,6 +2,7 @@ import { claimGuestAssessment } from "@/lib/guest-assessment";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import { useScreenScrollReset } from "@/hooks/use-screen-scroll-reset";
 import { clearResultsReturn, matchesResultsReturn, pendingResultsReturn, rememberResultsReturn, resultsReturnArea } from "@/lib/results-auth-return";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -130,6 +131,8 @@ function AuthPage() {
   const [resendNote, setResendNote] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
   const [welcome, setWelcome] = useState(false);
+
+  useScreenScrollReset(welcome ? "welcome" : notice ? "confirmation" : mode);
 
   const finishAuthentication = useCallback(async (userId: string) => {
     if (returning.current) return;

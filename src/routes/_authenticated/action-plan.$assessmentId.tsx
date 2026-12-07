@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { useScreenScrollReset } from "@/hooks/use-screen-scroll-reset";
 import { ActionPlanPrintSheet } from "@/components/ActionPlanPrintSheet";
 import { downloadActionPlanPdf } from "@/lib/action-plan-pdf";
 import { ActionPlanFieldIcon } from "@/lib/action-plan-field-icons";
@@ -72,6 +73,8 @@ function ActionPlanPage() {
   const [scoreClasses, setScoreClasses] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const skipSave = useRef(true);
+
+  useScreenScrollReset(`${assessmentId}:${tab}`);
 
   const theme = themeForArea(areaKey);
   const area = AREAS[areaKey] ?? AREAS["representativeness"];

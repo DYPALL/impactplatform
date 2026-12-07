@@ -7,6 +7,7 @@ import { ResultsStep } from "@/components/questionnaire/ResultsStep";
 import { AREAS, type QIndicator } from "@/components/questionnaire/content";
 import { AreaThemeProvider, themeForArea, useAreaTheme } from "@/components/questionnaire/theme";
 import { useAuth } from "@/hooks/use-auth";
+import { useScreenScrollReset } from "@/hooks/use-screen-scroll-reset";
 import { loadGuest, saveGuest } from "@/lib/guest-assessment";
 import { firstUnansweredIndicator, isIndicatorAnswered, type Answer, type MatrixState, type ScaleState } from "@/lib/assessment-validation";
 
@@ -123,11 +124,8 @@ function QuestionnairePage() {
     };
   }, [area, routeId, TOTAL_STEPS, authLoading, user]);
 
-  // Results must always open from the very top of the page: the last question
-  // leaves the viewport scrolled down, and the results screen is taller.
-  useEffect(() => {
-    if (step === TOTAL_STEPS) window.scrollTo({ top: 0, behavior: "auto" });
-  }, [step, TOTAL_STEPS]);
+  // Every question and the results are a new screen within the same route.
+  useScreenScrollReset(`${area}:${routeId ?? "guest"}:${step}`);
 
   // A value of -1 marks an indicator the user skipped ("not applicable").
   const computePercentages = (m: MatrixState, s: ScaleState) =>
@@ -313,7 +311,7 @@ function QuestionnairePage() {
             }}
           />
         )}
-        {step === TOTAL_STEPS && <ResultsStep percentages={percentages} areaKey={areaContent.key} assessmentId={assessmentId} locked={isGuest} onSave={async () => Boolean(await persist({ step: TOTAL_STEPS, completed: true }))} onEdit={() => { setIsEditing(!isGuest); setError(null); setStep(1); window.scrollTo({ top: 0 }); }} />}
+        {step === TOTAL_STEPS && <ResultsStep percentages={percentages} areaKey={areaContent.key} assessmentId={assessmentId} locked={isGuest} onSave={async () => Boolean(await persist({ step: TOTAL_STEPS, completed: true }))} onEdit={() => { setIsEditing(!isGuest); setError(null); setStep(1); }} />}
 
         {/* Nav */}
         {step < TOTAL_STEPS && (
