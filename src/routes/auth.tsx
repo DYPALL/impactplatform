@@ -1,3 +1,6 @@
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { claimGuestAssessment } from "@/lib/guest-assessment";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -460,9 +463,7 @@ function AuthPage() {
 
               {mode === "signin" && (
                 <div className="flex justify-end">
-                  <a href="#" className="text-[13px] font-bold text-[color:var(--impact-teal,#219c9e)] hover:underline">
-                    Forgot password?
-                  </a>
+                  <ForgotPassword />
                 </div>
               )}
 
@@ -510,5 +511,41 @@ function Field({
         className="w-full rounded-lg border border-black/15 bg-white px-3.5 py-2.5 text-[14px] text-[color:var(--impact-ink)] outline-none placeholder:text-[color:var(--impact-ink)]/30 focus:border-[color:var(--impact-purple)] focus:ring-2 focus:ring-[color:var(--impact-purple)]/20"
       />
     </label>
+  );
+}
+
+function ForgotPassword() {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [err, setErr] = useState("");
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); e.stopPropagation(); setErr("");
+    const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
+    setBusy(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+      if (error && error.status === 429) setErr("A reset email was sent recently. Wait a minute, then try again.");
+      else if (error) setErr("We couldn't send the reset email. Please try again in a moment.");
+      else setSent(true);
+    } finally { setBusy(false); }
+  }
+  return (
+    <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setSent(false); setErr(""); } }}>
+      <button type="button" onClick={() => setOpen(true)} className="text-[13px] font-bold text-[color:var(--impact-teal,#219c9e)] hover:underline">Forgot password?</button>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Reset your password</DialogTitle>
+          <DialogDescription>{sent ? "If an account exists for that email, a reset link is on its way. Check your inbox and spam folder." : "Enter your account email and we'll send you a link to choose a new password."}</DialogDescription>
+        </DialogHeader>
+        {!sent && (
+          <form onSubmit={submit} className="space-y-4">
+            <Input name="email" type="email" required maxLength={255} autoComplete="email" aria-label="Email" />
+            {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+            <Button type="submit" disabled={busy} className="w-full rounded-full">{busy ? "Sending…" : "Send reset link"}</Button>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

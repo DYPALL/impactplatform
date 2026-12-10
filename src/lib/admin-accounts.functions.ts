@@ -1,3 +1,4 @@
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -54,7 +55,7 @@ export const resetAccountPassword = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: account, error } = await supabaseAdmin.auth.admin.getUserById(data.id);
     if (error || !account.user.email) throw new Error("This account has no available email address.");
-    const { error: resetError } = await supabaseAdmin.auth.resetPasswordForEmail(account.user.email, { redirectTo: "https://impactplatform.lovable.app/reset-password" });
+    const { error: resetError } = await supabaseAdmin.auth.resetPasswordForEmail(account.user.email, { redirectTo: `${resetOrigin()}/reset-password` });
     if (resetError) {
       console.error("Admin password reset failed", { code: resetError.code, status: resetError.status });
       throw new Error(resetError.code === "over_email_send_rate_limit" ? "The email sending limit has been reached. Please try again later." : "Password reset email could not be sent. Check that the account has a deliverable email address and try again.");
@@ -83,3 +84,7 @@ export const deleteUserAccount = createServerFn({ method: "POST" })
     if (deleteError) throw new Error("Could not delete the account. Its saved data may need to be removed first.");
     return { success: true };
   });
+function resetOrigin() {
+  const origin = getRequestHeader("origin");
+  return origin && /^https:\/\//.test(origin) && !/lovableproject\.com|id-preview/.test(origin) ? origin : "https://localyouthcouncils.eu";
+}
