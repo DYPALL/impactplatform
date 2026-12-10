@@ -5,21 +5,7 @@ import { Button } from "@/components/ui/button";
 import { HowToGetStartedModal } from "@/components/HowToGetStartedModal";
 import { useEmblaAutoScroll } from "@/hooks/use-embla-auto-scroll";
 import { useAuth } from "@/hooks/use-auth";
-import step1 from "@/assets/step-1.webp.asset.json";
-import step2 from "@/assets/step-2.webp.asset.json";
-import step3 from "@/assets/step-3.webp.asset.json";
-import step4 from "@/assets/step-4.webp.asset.json";
-import actionPhoto from "@/assets/cta-photo.webp.asset.json";
-
-type Step = { title: string; body: string; bodySignedIn?: string; image: string; tone: string };
-
-const steps: Step[] = [
-  { title: "Get started", body: "Jump right in with no account needed. Create a free profile later to save your progress and unlock your full analysis.", image: step1.url, tone: "steps-purple" },
-  { title: "Select a focus area", body: "Choose one of the four assessment areas to begin. You can always come back to complete the other three later.", image: step2.url, tone: "steps-teal" },
-  { title: "Complete the questionnaire", body: "Reflect through guided questions. It takes 15-30 minutes per area, and you can pause and save anytime.", image: step3.url, tone: "steps-orange" },
-  { title: "Check your analysis", body: "View your instant visual scoreboard, then log in or sign up to unlock reflection prompts and tailored recommendations.", bodySignedIn: "View your instant visual scoreboard, reflection prompts and tailored recommendations.", image: step4.url, tone: "steps-pink" },
-  { title: "Build your action plan", body: "Pick up to three concrete steps per indicator, assign owners and deadlines, and build a plan your council can follow.", image: actionPhoto.url, tone: "steps-blue" },
-];
+import { ASSESSMENT_TUTORIALS as steps } from "@/lib/tutorials";
 
 // The cards glide continuously, so the set is repeated to give the track enough
 // length to wrap from the last card back to the first without a visible jump.
@@ -139,7 +125,7 @@ export function AssessmentSteps() {
       <div className="mx-auto max-w-[1440px] px-6 lg:px-[120px]">
         <div className="max-w-2xl">
           <h2 id="assessment-steps-title" className="section-title text-primary">How it works?</h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">From self-assessment to action in 5 steps</p>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">From self-assessment to action in 4 steps</p>
         </div>
 
         <div
@@ -152,7 +138,7 @@ export function AssessmentSteps() {
             <div className="flex touch-pan-y gap-5">
               {loopedSteps.map((step) => (
                 <article key={step.key} className={`assessment-step-card ${step.tone} relative min-w-0 shrink-0 basis-full overflow-hidden rounded-[28px] p-5 sm:basis-[calc((100%_-_20px)/2.15)] lg:basis-[calc((100%_-_40px)/3.2)]`} aria-label={`Step ${step.number}: ${step.title}`}>
-                  <Button variant="ghost" className="absolute inset-0 z-10 h-full w-full rounded-[28px] hover:bg-transparent focus-visible:ring-inset" aria-label={`Open animated guide: ${step.title}`} onClick={() => { setGuideStep(step.number - 1); setGuideOpen(true); }} />
+                  <Button variant="ghost" className="absolute inset-0 z-10 h-full w-full rounded-[28px] hover:bg-transparent focus-visible:ring-inset" aria-label={`Open tutorial: ${step.title}`} onClick={() => { setGuideStep(step.number - 1); setGuideOpen(true); }} />
                   <div className="flex items-start justify-between gap-4">
                     <span className="rounded-full border border-current px-3 py-1 text-xs font-medium">Step {String(step.number).padStart(2, "0")}</span>
                     <img src={step.image} alt={step.title} loading="lazy" className="h-[146px] w-[46%] rounded-2xl object-cover" />

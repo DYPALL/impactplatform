@@ -20,8 +20,8 @@
 - Regenerate the static blank Action Plan with the shared PDF renderer's blank mode, retaining write-in fields and using its actual first-page raster for the catalogue cover, so blank and saved layouts stay aligned.
 - A saved Action Plan exports through a dedicated print-only view (.plan-print-sheet) while the screen page carries .screen-only and is hidden by the print stylesheet; keep both lists of fields in step so a printed plan matches what the editor shows.
 - Included action steps map through a browser-safe export model to separate A4 print pages with all online fields and handwriting space; static catalogue downloads remain same-origin links rather than private generated exports.
-- Home's five assessment steps live in a dedicated browser-safe Embla view so card navigation and explanatory copy stay separate from the rest of Home.
-- Home step cards, the main getting-started button and the dashboard guide reuse the same five-scene animated guide with an initial-step prop, so entries stay consistent without duplicate walkthroughs or placeholder players.
+- Home's assessment steps live in a dedicated browser-safe Embla view backed by the shared tutorial configuration, so card copy and guide navigation cannot diverge.
+- Home step cards, the main getting-started button and the dashboard guide reuse one four-step tutorial dialog with an initial-step prop and shared guarded video view; missing media shows a still image rather than a fake player.
 - Questionnaire navigation and completion share browser-safe answer validation, so all matrix rows and deliberate slider selections are checked consistently, including resumed assessments; partial drafts remain saveable.
 - Results authentication stores an allowlisted area intent and waits for the owner-scoped guest claim ID before navigating to saved results; email/social callbacks return through public auth, and owner-bound claim receipts survive reloads without duplicate inserts.
 - Publication cards share a browser-safe cover mockup view across Home and Resource Hub; presentation preserves original artwork and publisher links without modifying resource records.

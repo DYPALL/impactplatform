@@ -583,11 +583,11 @@ export function ResultsStep({
         {saveStatus === "error" && <p role="alert" className="text-xs text-destructive">Could not save your results. Please try again.</p>}
       </div>
 
-      {/* CTA: same card as Home's step 5, so the action plan reads as the next step */}
+      {/* CTA: same card as Home's step 4, so the action plan reads as the next step */}
       <article className="assessment-step-card assessment-step-card--auto steps-blue mt-10 overflow-hidden rounded-[28px] p-5">
         <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_38%] lg:grid-cols-[minmax(0,1fr)_46%]">
           <div className="flex min-w-0 flex-col justify-center">
-            <span className="w-fit rounded-full border border-current px-3 py-1 text-xs font-medium">Step 05</span>
+            <span className="w-fit rounded-full border border-current px-3 py-1 text-xs font-medium">Step 04</span>
             <h3 className="mt-4 text-[22px] font-semibold leading-tight tracking-normal">Ready to take action?</h3>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-balance">
               Build your personalized Action Plan based on your assessment results and start improving your LYC.
