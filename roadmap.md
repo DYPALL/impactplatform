@@ -1,4 +1,5 @@
 # Platform updates
+- [x] Put the four workshop photos back on the Home step cards and keep video frames only as the player's poster; verified all four card images load and the guide poster still comes from its own video, with no page errors.
 - [x] Optimize tutorial startup and replace photo thumbnails with frames from each video; videos are 84.5% smaller, and all four thumbnails and playback passed desktop/mobile checks with no downloads before play.
 - [x] Connect the four supplied tutorial videos to the shared guide; verified actual playback of all four on desktop/mobile and matching video sources from every Home step card.
 - [x] Replace the five-step Home cards and guide with four script-based steps; verified every card, main-button entry, step navigation and assessment start on desktop and mobile, with passing navigation tests.

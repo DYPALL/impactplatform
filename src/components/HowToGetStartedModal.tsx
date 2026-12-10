@@ -54,7 +54,7 @@ export function HowToGetStartedModal({
         <div ref={contentRef} className="min-h-0 overflow-y-auto">
           <div className="grid items-start lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
             <div className={`min-w-0 p-4 sm:p-7 lg:sticky lg:top-0 ${tutorial.tone}`}>
-              <TutorialVideo key={tutorial.id} src={tutorial.src} title={tutorial.title} poster={tutorial.image} />
+              <TutorialVideo key={tutorial.id} src={tutorial.src} title={tutorial.title} poster={tutorial.poster} />
             </div>
             <section className="min-w-0 px-5 py-6 sm:px-7" aria-labelledby="tutorial-step-title">
               <p className="text-xs font-semibold uppercase text-muted-foreground">Step {step + 1} of {ASSESSMENT_TUTORIALS.length}</p>

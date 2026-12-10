@@ -15,4 +15,12 @@ describe("Four-step tutorial navigation", () => {
     assert.equal(tutorialStepIndex(-1), 0);
     assert.equal(tutorialStepIndex(Number.NaN), 0);
   });
+  it("shows a photo on each card and a video frame only as the player poster", () => {
+    for (const step of ASSESSMENT_TUTORIALS) {
+      assert.match(step.image, /^\/__l5e\/assets-v1\/[\w-]+\/step-\d\.webp$/);
+      assert.match(step.poster, /^\/__l5e\/assets-v1\/[\w-]+\/tutorial-\d-poster\.webp$/);
+      assert.notEqual(step.image, step.poster);
+    }
+    assert.equal(new Set(ASSESSMENT_TUTORIALS.map((step) => step.image)).size, 4);
+  });
 });
