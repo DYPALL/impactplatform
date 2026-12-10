@@ -1,5 +1,5 @@
 # Platform updates
-- [ ] Connect the four supplied tutorial videos to the shared guide; waiting for Step 1–4 files or links.
+- [x] Connect the four supplied tutorial videos to the shared guide; verified actual playback of all four on desktop/mobile and matching video sources from every Home step card.
 - [x] Replace the five-step Home cards and guide with four script-based steps; verified every card, main-button entry, step navigation and assessment start on desktop and mobile, with passing navigation tests.
 - [x] Simplify Action Steps selectors and summary, align checkmarks, and add custom steps; verified creation, editing, inclusion, saving through reload and custom text in a downloaded PDF, with passing unit tests and mobile checks.
 - [x] Audit scroll positions across public and signed-in pages; reset questionnaire, Action Plan and account screens on screen changes. Verified all four questionnaires, public pages, profile/admin, saved results and a real saved Action Plan; added passing mobile scroll regressions and preserved browser Back restoration.

@@ -2,6 +2,10 @@ import step1 from "@/assets/step-1.webp.asset.json";
 import step3 from "@/assets/step-3.webp.asset.json";
 import step4 from "@/assets/step-4.webp.asset.json";
 import actionPhoto from "@/assets/cta-photo.webp.asset.json";
+import tutorial1 from "@/assets/tutorial-impact-1.mp4.asset.json";
+import tutorial2 from "@/assets/tutorial-impact-2.mp4.asset.json";
+import tutorial3 from "@/assets/tutorial-impact-3.mp4.asset.json";
+import tutorial4 from "@/assets/tutorial-impact-4.mp4.asset.json";
 
 /** Existing optional placements are separate from the four getting-started tutorials. */
 export const TUTORIALS: Record<"resources" | "actionPlan", { title: string; src: string | null }> = {
@@ -21,7 +25,7 @@ export type AssessmentTutorial = {
   src: string | null;
 };
 
-/** Add approved media pointer URLs here once the four tutorial files are supplied. */
+/** Approved videos follow the same order as the Home cards and shared guide. */
 export const ASSESSMENT_TUTORIALS: AssessmentTutorial[] = [
   {
     id: "get-started",
@@ -33,7 +37,7 @@ export const ASSESSMENT_TUTORIALS: AssessmentTutorial[] = [
     ],
     image: step1.url,
     tone: "steps-purple",
-    src: null,
+    src: tutorial1.url,
   },
   {
     id: "questionnaire",
@@ -47,7 +51,7 @@ export const ASSESSMENT_TUTORIALS: AssessmentTutorial[] = [
     ],
     image: step3.url,
     tone: "steps-teal",
-    src: null,
+    src: tutorial2.url,
   },
   {
     id: "analysis",
@@ -65,7 +69,7 @@ export const ASSESSMENT_TUTORIALS: AssessmentTutorial[] = [
     ],
     image: step4.url,
     tone: "steps-orange",
-    src: null,
+    src: tutorial3.url,
   },
   {
     id: "action-plan",
@@ -78,7 +82,7 @@ export const ASSESSMENT_TUTORIALS: AssessmentTutorial[] = [
     ],
     image: actionPhoto.url,
     tone: "steps-blue",
-    src: null,
+    src: tutorial4.url,
   },
 ];
 
