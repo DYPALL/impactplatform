@@ -11,5 +11,5 @@ export function TutorialVideo({ src, title, poster }: { src: string | null; titl
       </div>
     );
   }
-  return <video className="aspect-video w-full rounded-lg bg-muted" src={src} poster={poster} controls playsInline preload="metadata" aria-label={`${title} video tutorial`} onError={() => setFailed(true)} />;
+  return <video className="aspect-video w-full rounded-lg bg-muted" src={src} poster={poster} controls playsInline preload="none" aria-label={`${title} video tutorial`} onError={() => setFailed(true)} />;
 }

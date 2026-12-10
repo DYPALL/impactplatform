@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Tutorial media sources live in one browser-safe configuration module; all placements use the shared tutorial view so unavailable media never creates broken players.
+- Tutorial media sources and video-frame posters live in one browser-safe configuration module; use compressed fast-start MP4s and the shared tutorial view with no preloading, so posters display without downloading videos and unavailable media never creates broken players.
 - Social-account council details are collected in one root-level profile completion dialog using owner-scoped profile access; OAuth must return to a public origin.
 - The Home resource carousel reads only published resource records and preserves original publisher links.
 - Use Embla with its Auto Scroll plugin for continuous looping Home resources; pause over cards, during card focus, when hidden and for reduced motion so controls do not trap playback.

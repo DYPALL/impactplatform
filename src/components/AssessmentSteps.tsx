@@ -141,7 +141,7 @@ export function AssessmentSteps() {
                   <Button variant="ghost" className="absolute inset-0 z-10 h-full w-full rounded-[28px] hover:bg-transparent focus-visible:ring-inset" aria-label={`Open tutorial: ${step.title}`} onClick={() => { setGuideStep(step.number - 1); setGuideOpen(true); }} />
                   <div className="flex items-start justify-between gap-4">
                     <span className="rounded-full border border-current px-3 py-1 text-xs font-medium">Step {String(step.number).padStart(2, "0")}</span>
-                    <img src={step.image} alt={step.title} loading="lazy" className="h-[146px] w-[46%] rounded-2xl object-cover" />
+                    <img src={step.image} alt={step.title} loading="lazy" className="h-[146px] w-[46%] rounded-2xl bg-background object-contain" />
                   </div>
                   <div className="mt-4">
                     <h3 className="text-[22px] font-semibold leading-tight tracking-normal">{step.title}</h3>

@@ -1,11 +1,11 @@
-import step1 from "@/assets/step-1.webp.asset.json";
-import step3 from "@/assets/step-3.webp.asset.json";
-import step4 from "@/assets/step-4.webp.asset.json";
-import actionPhoto from "@/assets/cta-photo.webp.asset.json";
-import tutorial1 from "@/assets/tutorial-impact-1.mp4.asset.json";
-import tutorial2 from "@/assets/tutorial-impact-2.mp4.asset.json";
-import tutorial3 from "@/assets/tutorial-impact-3.mp4.asset.json";
-import tutorial4 from "@/assets/tutorial-impact-4.mp4.asset.json";
+import step1 from "@/assets/tutorial-1-poster.webp.asset.json";
+import step3 from "@/assets/tutorial-2-poster.webp.asset.json";
+import step4 from "@/assets/tutorial-3-poster.webp.asset.json";
+import actionPhoto from "@/assets/tutorial-4-poster.webp.asset.json";
+import tutorial1 from "@/assets/tutorial-1-stream.mp4.asset.json";
+import tutorial2 from "@/assets/tutorial-2-stream.mp4.asset.json";
+import tutorial3 from "@/assets/tutorial-3-stream.mp4.asset.json";
+import tutorial4 from "@/assets/tutorial-4-stream.mp4.asset.json";
 
 /** Existing optional placements are separate from the four getting-started tutorials. */
 export const TUTORIALS: Record<"resources" | "actionPlan", { title: string; src: string | null }> = {
