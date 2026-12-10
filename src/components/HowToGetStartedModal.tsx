@@ -32,7 +32,7 @@ export function HowToGetStartedModal({
   }, [step]);
 
   if (!tutorial) return null;
-  const paragraphs = user ? tutorial.paragraphsSignedIn ?? tutorial.paragraphs : tutorial.paragraphs;
+  const paragraphs = [user ? tutorial.bodySignedIn ?? tutorial.body : tutorial.body];
 
   const next = () => {
     if (isLast) {

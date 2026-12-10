@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HowToGetStartedModal } from "@/components/HowToGetStartedModal";
 import { useEmblaAutoScroll } from "@/hooks/use-embla-auto-scroll";
@@ -146,6 +146,7 @@ export function AssessmentSteps() {
                   <div className="mt-4">
                     <h3 className="text-[22px] font-semibold leading-tight tracking-normal">{step.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed">{user ? step.bodySignedIn ?? step.body : step.body}</p>
+                    <span aria-hidden="true" className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"><Play className="h-4 w-4" />Watch tutorial</span>
                   </div>
                 </article>
               ))}
